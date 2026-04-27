@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AILAB-OPENLAB GAME</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <img src="assets/stamp.svg" alt="" class="stamp" />
+      <h1>AILAB-OPENLAB GAME</h1>
+    </header>
+
+    <section id="start-panel" class="card">
+      <h2>시간 선택</h2>
+      <div class="time-options" role="radiogroup" aria-label="제한 시간 선택">
+        <button type="button" class="time-btn" data-time="60">60초</button>
+        <button type="button" class="time-btn is-selected" data-time="90">90초</button>
+        <button type="button" class="time-btn" data-time="120">120초</button>
+      </div>
+      <button type="button" id="confirm-btn" class="primary-btn">확인</button>
+    </section>
+
+    <section id="loading-panel" class="card is-hidden" aria-live="polite">
+      <p class="loading-text">결과 처리 중…</p>
+    </section>
+
+    <section id="result-panel" class="card is-hidden" aria-live="polite">
+      <h2>결과</h2>
+      <p id="result-text">결과가 여기에 표시됩니다.</p>
+
+      <div id="result-judge" class="judge-row">
+        <button type="button" id="success-btn" class="primary-btn">성공</button>
+        <button type="button" id="fail-btn" class="ghost-btn">실패</button>
+      </div>
+    </section>
+
+    <section class="canvas-wrap">
+      <div class="canvas-row">
+        <div class="canvas-stack">
+          <div id="progress-bar" class="progress-bar is-hidden" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+          <canvas id="canvas" width="720" height="720"></canvas>
+        </div>
+        <aside class="side-panel">
+          <div id="pen-tools" class="pen-tools">
+            <button type="button" id="pen-btn" class="pen-btn is-active" disabled>펜</button>
+            <button type="button" id="eraser-btn" class="pen-btn" disabled>지우개</button>
+            <button type="button" id="clear-btn" class="pen-btn" disabled>전체 지우기</button>
+          </div>
+          <div id="result-feedback" class="result-feedback is-hidden">
+            <img id="result-image" class="result-image" alt="" />
+            <button type="button" id="restart-btn" class="primary-btn">다시 시작</button>
+          </div>
+        </aside>
+      </div>
+      <p id="status" class="status">시간을 선택하고 확인을 눌러주세요.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
